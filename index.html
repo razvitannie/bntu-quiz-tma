@@ -8,842 +8,850 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
---bg-color: var(--tg-theme-bg-color, #f4f6f9);
---text-color: var(--tg-theme-text-color, #1c1e21);
---hint-color: var(--tg-theme-hint-color, #8e8e93);
---primary-color: #016042; /* БНТУ Зелёный */
---primary-light: #028a5e;
---card-bg: var(--tg-theme-secondary-bg-color, #ffffff);
---border-radius: 16px;
+  --bg-color: var(--tg-theme-bg-color, #f4f6f9);
+  --text-color: var(--tg-theme-text-color, #1c1e21);
+  --hint-color: var(--tg-theme-hint-color, #8e8e93);
+  --primary-color: #016042; /* БНТУ Зелёный */
+  --primary-light: #028a5e;
+  --card-bg: var(--tg-theme-secondary-bg-color, #ffffff);
+  --border-radius: 16px;
 }
 
 * {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
--webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-background-color: var(--bg-color);
-color: var(--text-color);
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-justify-content: flex-start;
-align-items: center;
-padding: 12px 16px 24px 16px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 12px 16px 24px 16px;
 }
 
 .container {
-width: 100%;
-max-width: 440px;
-margin: 0 auto;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
 }
 
 .card {
-background: var(--card-bg);
-border-radius: var(--border-radius);
-padding: 24px;
-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-transition: all 0.3s ease;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
 }
 
 .start-clean-card {
-background: transparent !important;
-box-shadow: none !important;
-padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 
 .header {
-text-align: center;
-margin-bottom: 20px;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 .bntu-logo-container {
-display: flex;
-justify-content: center;
-align-items: center;
-margin: 8px auto 12px auto;
-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px auto 12px auto;
+  width: 100%;
 }
 
 .bntu-logo {
-width: 100px;
-height: auto;
-object-fit: contain;
-display: block;
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .badge {
-display: inline-block;
-background: rgba(1, 96, 66, 0.12);
-color: var(--primary-color);
-font-weight: 700;
-font-size: 12px;
-padding: 6px 14px;
-border-radius: 20px;
-text-transform: uppercase;
-letter-spacing: 0.5px;
-margin-bottom: 12px;
+  display: inline-block;
+  background: rgba(1, 96, 66, 0.12);
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
 }
 
 h1 {
-font-size: 23px;
-font-weight: 800;
-line-height: 1.25;
-margin-bottom: 10px;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 10px;
 }
 
 p.subtitle {
-color: var(--hint-color);
-font-size: 14px;
-line-height: 1.45;
-margin-bottom: 18px;
+  color: var(--hint-color);
+  font-size: 14px;
+  line-height: 1.45;
+  margin-bottom: 18px;
 }
 
 /* Форма абитуриента */
 .applicant-form {
-background: var(--card-bg);
-border-radius: var(--border-radius);
-padding: 18px;
-box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
-margin-bottom: 14px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  margin-bottom: 14px;
 }
 
 .form-group {
-margin-bottom: 12px;
+  margin-bottom: 12px;
 }
 
 .form-group:last-of-type {
-margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .form-label {
-display: block;
-font-size: 12px;
-font-weight: 700;
-color: var(--text-color);
-margin-bottom: 6px;
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 6px;
 }
 
 .form-input,
 .form-select {
-width: 100%;
-padding: 12px 14px;
-border-radius: 12px;
-border: 1.5px solid rgba(0, 0, 0, 0.12);
-background: var(--bg-color);
-color: var(--text-color);
-font-size: 14px;
-outline: none;
-transition: border-color 0.2s ease;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(0, 0, 0, 0.12);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
 }
 
 .form-input:focus,
 .form-select:focus {
-border-color: var(--primary-color);
+  border-color: var(--primary-color);
 }
 
 .form-error {
-color: #c62828;
-font-size: 12px;
-font-weight: 600;
-margin-top: 6px;
-min-height: 16px;
+  color: #c62828;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 6px;
+  min-height: 16px;
 }
 
 .consent-row {
-display: flex;
-align-items: flex-start;
-gap: 8px;
-font-size: 12px;
-color: var(--hint-color);
-line-height: 1.35;
-margin-top: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--hint-color);
+  line-height: 1.35;
+  margin-top: 8px;
 }
 
 .consent-row input {
-margin-top: 2px;
-accent-color: var(--primary-color);
+  margin-top: 2px;
+  accent-color: var(--primary-color);
 }
 
 .progress-container {
-width: 100%;
-height: 6px;
-background: rgba(0,0,0,0.06);
-border-radius: 10px;
-margin-bottom: 20px;
-overflow: hidden;
+  width: 100%;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  overflow: hidden;
 }
 
 .progress-bar {
-height: 100%;
-width: 0%;
-background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-transition: width 0.3s ease;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+  transition: width 0.3s ease;
 }
 
 .options-list {
-display: flex;
-flex-direction: column;
-gap: 10px;
-margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .option-btn {
-background: var(--bg-color);
-border: 2px solid transparent;
-border-radius: 12px;
-padding: 12px 14px;
-text-align: left;
-font-size: 14px;
-font-weight: 600;
-color: var(--text-color);
-cursor: pointer;
-transition: all 0.2s ease;
-display: flex;
-align-items: center;
-gap: 10px;
-width: 100%;
+  background: var(--bg-color);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
 }
 
 .option-btn:active {
-transform: scale(0.98);
-border-color: var(--primary-color);
-background: rgba(1, 96, 66, 0.08);
+  transform: scale(0.98);
+  border-color: var(--primary-color);
+  background: rgba(1, 96, 66, 0.08);
 }
 
 .option-icon {
-font-size: 18px;
+  font-size: 18px;
 }
 
 .match-circle {
-width: 86px;
-height: 86px;
-border-radius: 50%;
-background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
-color: white;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-margin: 0 auto 14px;
-box-shadow: 0 6px 16px rgba(1, 96, 66, 0.3);
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  box-shadow: 0 6px 16px rgba(1, 96, 66, 0.3);
 }
 
 .match-score {
-font-size: 24px;
-font-weight: 800;
+  font-size: 24px;
+  font-weight: 800;
 }
 
 .fac-title {
-font-size: 21px;
-font-weight: 800;
-color: var(--primary-color);
-margin-bottom: 6px;
-text-align: center;
-line-height: 1.25;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin-bottom: 6px;
+  text-align: center;
+  line-height: 1.25;
 }
 
 .fac-desc {
-font-size: 13px;
-color: var(--hint-color);
-line-height: 1.4;
-margin-bottom: 16px;
-text-align: center;
+  font-size: 13px;
+  color: var(--hint-color);
+  line-height: 1.4;
+  margin-bottom: 16px;
+  text-align: center;
 }
 
 .secret-word-box {
-background: rgba(1, 96, 66, 0.06);
-border: 2px dashed var(--primary-color);
-border-radius: 14px;
-padding: 16px;
-text-align: center;
-margin-bottom: 18px;
+  background: rgba(1, 96, 66, 0.06);
+  border: 2px dashed var(--primary-color);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 18px;
 }
 
 .secret-word-title {
-font-size: 12px;
-font-weight: 700;
-color: var(--primary-color);
-text-transform: uppercase;
-letter-spacing: 0.5px;
-margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
 }
 
 .secret-word {
-font-size: 24px;
-font-weight: 800;
-letter-spacing: 2px;
-color: #016042;
-margin: 8px 0;
-user-select: all;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #016042;
+  margin: 8px 0;
+  user-select: all;
 }
 
 .secret-word-hint {
-font-size: 11px;
-color: var(--hint-color);
-line-height: 1.3;
+  font-size: 11px;
+  color: var(--hint-color);
+  line-height: 1.3;
 }
 
 /* Статистика */
 .stats-box {
-background: var(--bg-color);
-border-radius: 14px;
-padding: 16px;
-margin-bottom: 18px;
+  background: var(--bg-color);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 18px;
 }
 
 .stats-title {
-font-size: 13px;
-font-weight: 700;
-color: var(--primary-color);
-text-transform: uppercase;
-letter-spacing: 0.5px;
-text-align: center;
-margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  margin-bottom: 14px;
 }
 
 .stat-item {
-margin-bottom: 12px;
+  margin-bottom: 12px;
 }
 
 .stat-item:last-child {
-margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .stat-header {
-display: flex;
-justify-content: space-between;
-align-items: flex-start;
-gap: 10px;
-margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
 .stat-name {
-font-size: 12px;
-font-weight: 700;
-line-height: 1.35;
-color: var(--text-color);
-flex: 1;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-color);
+  flex: 1;
 }
 
 .stat-count {
-font-size: 12px;
-font-weight: 700;
-color: var(--primary-color);
-white-space: nowrap;
-text-align: right;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-color);
+  white-space: nowrap;
+  text-align: right;
 }
 
 .stat-bar-bg {
-width: 100%;
-height: 8px;
-background: rgba(0,0,0,0.06);
-border-radius: 4px;
-overflow: hidden;
+  width: 100%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  overflow: hidden;
 }
 
 .stat-bar-fill {
-height: 100%;
-background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
-border-radius: 4px;
-width: 0%;
-transition: width 0.6s ease;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.6s ease;
 }
 
 .btn-action {
-width: 100%;
-padding: 16px;
-border-radius: 14px;
-border: none;
-background: var(--primary-color);
-color: white;
-font-weight: 700;
-font-size: 16px;
-cursor: pointer;
-margin-bottom: 8px;
-text-decoration: none;
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 8px;
-touch-action: manipulation;
-box-shadow: 0 4px 12px rgba(1, 96, 66, 0.25);
+  width: 100%;
+  padding: 16px;
+  border-radius: 14px;
+  border: none;
+  background: var(--primary-color);
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px rgba(1, 96, 66, 0.25);
 }
 
 .btn-secondary {
-background: transparent;
-color: var(--hint-color);
-border: 1px solid rgba(0,0,0,0.1);
-box-shadow: none;
+  background: transparent;
+  color: var(--hint-color);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .hidden {
-display: none !important;
+  display: none !important;
 }
 </style>
 </head>
 <body>
 
 <div class="container">
-<!-- START SCREEN -->
-<div id="start-screen" class="start-clean-card">
-<div class="header">
-<div class="bntu-logo-container">
-<img src="Logo_BNTU.png" alt="ФИТР БНТУ" class="bntu-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/BNTU_Logo.svg/512px-BNTU_Logo.svg.png'">
-</div>
-<span class="badge">ФИТР БНТУ • День Открытых Дверей</span>
-<h1>Какое направление ФИТР тебе подходит?</h1>
-<p class="subtitle">Заполни короткую анкету, пройди 10 вопросов и назови кодовое слово волонтёрам!</p>
-</div>
+  <!-- START SCREEN -->
+  <div id="start-screen" class="start-clean-card">
+    <div class="header">
+      <div class="bntu-logo-container">
+        <img src="Logo_BNTU.png" alt="ФИТР БНТУ" class="bntu-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/BNTU_Logo.svg/512px-BNTU_Logo.svg.png'">
+      </div>
+      <span class="badge">ФИТР БНТУ • День Открытых Дверей</span>
+      <h1>Какое направление ФИТР тебе подходит?</h1>
+      <p class="subtitle">Заполни короткую анкету, пройди 10 вопросов и назови кодовое слово волонтёрам!</p>
+    </div>
 
-<form id="applicant-form" class="applicant-form" novalidate>
-<div class="form-group">
-<label class="form-label" for="applicant-name">Имя и фамилия *</label>
-<input id="applicant-name" class="form-input" type="text" placeholder="Например: Алексей Иванов" required>
-</div>
+    <form id="applicant-form" class="applicant-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="applicant-name">Имя и фамилия *</label>
+        <input id="applicant-name" class="form-input" type="text" placeholder="Например: Алексей Иванов" required>
+      </div>
 
-<div class="form-group">
-<label class="form-label" for="applicant-stage">Класс / уровень образования *</label>
-<select id="applicant-stage" class="form-select" required>
-<option value="">Выбери вариант</option>
-<option value="9 класс">9 класс</option>
-<option value="10 класс">10 класс</option>
-<option value="11 класс">11 класс</option>
-<option value="ССО / колледж">ССО / колледж</option>
-<option value="Другое">Другое</option>
-</select>
-</div>
+      <div class="form-group">
+        <label class="form-label" for="applicant-stage">Класс / уровень образования *</label>
+        <select id="applicant-stage" class="form-select" required>
+          <option value="">Выбери вариант</option>
+          <option value="9 класс">9 класс</option>
+          <option value="10 класс">10 класс</option>
+          <option value="11 класс">11 класс</option>
+          <option value="ССО / колледж">ССО / колледж</option>
+          <option value="Другое">Другое</option>
+        </select>
+      </div>
 
-<div class="form-group">
-<label class="form-label" for="applicant-school">Город / школа или колледж</label>
-<input id="applicant-school" class="form-input" type="text" placeholder="Например: Минск, гимназия №12">
-</div>
+      <div class="form-group">
+        <label class="form-label" for="applicant-school">Город / школа или колледж</label>
+        <input id="applicant-school" class="form-input" type="text" placeholder="Например: Минск, гимназия №12">
+      </div>
 
-<div class="form-group">
-<label class="form-label" for="applicant-contact">Телефон или @username для связи *</label>
-<input id="applicant-contact" class="form-input" type="text" placeholder="+375 (29) ... или @username" required>
-</div>
+      <div class="form-group">
+        <label class="form-label" for="applicant-contact">Телефон или @username для связи *</label>
+        <input id="applicant-contact" class="form-input" type="text" placeholder="+375 (29) ... или @username" required>
+      </div>
 
-<label class="consent-row">
-<input id="applicant-consent" type="checkbox" required>
-<span>Согласен на обработку данных приёмной комиссией / оргкомитетом ФИТР БНТУ</span>
-</label>
+      <label class="consent-row">
+        <input id="applicant-consent" type="checkbox" required>
+        <span>Согласен на обработку данных приёмной комиссией / оргкомитетом ФИТР БНТУ</span>
+      </label>
 
-<div id="form-error" class="form-error"></div>
-</form>
+      <div id="form-error" class="form-error"></div>
+    </form>
 
-<button id="start-btn" class="btn-action" type="button">
-<span>Пройти тест (10 вопросов)</span> 🚀
-</button>
-</div>
+    <button id="start-btn" class="btn-action" type="button">
+      <span>Пройти тест (10 вопросов)</span> 🚀
+    </button>
+  </div>
 
-<!-- QUIZ SCREEN -->
-<div id="quiz-screen" class="card hidden">
-<div class="progress-container">
-<div id="progress-bar" class="progress-bar"></div>
-</div>
-<div class="header" style="text-align: left; margin-bottom: 12px;">
-<span id="question-step" class="badge">Вопрос 1 из 10</span>
-<h2 id="question-title" style="font-size: 16px; font-weight: 700;">Загрузка...</h2>
-</div>
-<div id="options-container" class="options-list"></div>
-</div>
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" class="card hidden">
+    <div class="progress-container">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+    <div class="header" style="text-align: left; margin-bottom: 12px;">
+      <span id="question-step" class="badge">Вопрос 1 из 10</span>
+      <h2 id="question-title" style="font-size: 16px; font-weight: 700;">Загрузка...</h2>
+    </div>
+    <div id="options-container" class="options-list"></div>
+  </div>
 
-<!-- RESULT SCREEN -->
-<div id="result-screen" class="card hidden">
-<div class="header" style="margin-bottom: 12px;">
-<div class="match-circle">
-<span id="match-score" class="match-score">98%</span>
-<span style="font-size: 9px; text-transform: uppercase;">мэтч</span>
-</div>
-<span class="badge">Твоя будущая специальность</span>
-<h1 id="faculty-title" class="fac-title">Программная инженерия</h1>
-<p id="faculty-desc" class="fac-desc"></p>
-</div>
+  <!-- RESULT SCREEN -->
+  <div id="result-screen" class="card hidden">
+    <div class="header" style="margin-bottom: 12px;">
+      <div class="match-circle">
+        <span id="match-score" class="match-score">98%</span>
+        <span style="font-size: 9px; text-transform: uppercase;">мэтч</span>
+      </div>
+      <span class="badge">Твоя будущая специальность</span>
+      <h1 id="faculty-title" class="fac-title">Программная инженерия</h1>
+      <p id="faculty-desc" class="fac-desc"></p>
+    </div>
 
-<div class="secret-word-box">
-<div class="secret-word-title">🔑 Твоё кодовое слово:</div>
-<div id="secret-word-text" class="secret-word">CPLUSPLUS</div>
-<p class="secret-word-hint">Скажи это слово волонтёру на стенде ФИТР, чтобы забрать свой подарок!</p>
-</div>
+    <div class="secret-word-box">
+      <div class="secret-word-title">🔑 Твоё кодовое слово:</div>
+      <div id="secret-word-text" class="secret-word">CPLUSPLUS</div>
+      <p class="secret-word-hint">Скажи это слово волонтёру на стенде ФИТР, чтобы забрать свой подарок!</p>
+    </div>
 
-<!-- СТАТИСТИКА НАПРАВЛЕНИЙ -->
-<div class="stats-box">
-<div class="stats-title">📊 ТОП направлений ФИТР среди абитуриентов</div>
-<div id="stats-content">
-<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Загрузка статистики...</p>
-</div>
-</div>
+    <!-- СТАТИСТИКА НАПРАВЛЕНИЙ -->
+    <div class="stats-box">
+      <div class="stats-title">📊 ТОП направлений ФИТР среди абитуриентов</div>
+      <div id="stats-content">
+        <p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Загрузка статистики...</p>
+      </div>
+    </div>
 
-<a id="map-link" href="https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209" target="_blank" class="btn-action">
-📍 Найти корпус ФИТР на карте
-</a>
-<button id="restart-btn" class="btn-action btn-secondary" type="button" style="margin-top: 6px;">
-🔄 Пройти заново
-</button>
-</div>
+    <a id="map-link" href="https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209" target="_blank" class="btn-action">
+      📍 Найти корпус ФИТР на карте
+    </a>
+    <button id="restart-btn" class="btn-action btn-secondary" type="button" style="margin-top: 6px;">
+      🔄 Пройти заново
+    </button>
+  </div>
 </div>
 
 <script>
 const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz2EZRfHDSgQAjbtaEDk2v2HgqMAf8A43nO9me2CLwGS8eEwSmqRAgJ4A9Ve8O1x05d/exec';
 
 document.addEventListener("DOMContentLoaded", function () {
-const tg = window.Telegram?.WebApp;
-if (tg) {
-tg.ready();
-tg.expand();
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
 
-const tgUser = tg.initDataUnsafe?.user;
-if (tgUser) {
-const nameInput = document.getElementById('applicant-name');
-const contactInput = document.getElementById('applicant-contact');
-if (nameInput && !nameInput.value) {
-nameInput.value = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
-}
-if (contactInput && !contactInput.value && tgUser.username) {
-contactInput.value = '@' + tgUser.username;
-}
-}
-}
+    const tgUser = tg.initDataUnsafe?.user;
+    if (tgUser) {
+      const nameInput = document.getElementById('applicant-name');
+      const contactInput = document.getElementById('applicant-contact');
+      if (nameInput && !nameInput.value) {
+        nameInput.value = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
+      }
+      if (contactInput && !contactInput.value && tgUser.username) {
+        contactInput.value = '@' + tgUser.username;
+      }
+    }
+  }
 
-const faculties = {
-SE: {
-name: "Программная инженерия",
-full: "",
-desc: "Разработка ПО, архитектура сложных систем, алгоритмы и современные языки программирования.",
-secret: "CPLUSPLUS 💻",
-map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
-},
-IT: {
-name: "Информационные системы и технологии",
-full: "",
-desc: "Внедрение IT-решений, САПР и цифровизация процессов в проектировании и производстве.",
-secret: "CYBER_SYS ⚡",
-map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
-},
-AUT_PRIB: {
-name: "Автоматизация в приборостроении и радиоэлектронике",
-full: "",
-desc: "Создание умных приборов, микроэлектроника, датчики и автоматизированный контроль.",
-secret: "SENSORS 🔬",
-map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
-},
-AUT_ENERG: {
-name: "Автоматизация в энергетике",
-full: "",
-desc: "Управление энергосетями, автоматика электростанций и энергосбережение.",
-secret: "ENERGY_PRO 💡",
-map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
-},
-AUT_DRIVE: {
-name: "Автоматизированные электроприводы",
-full: "",
-desc: "Современные электроприводы, системы управления движением и мехатроника.",
-secret: "ROBOT_DRIVE ⚙️",
-map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
-},
-ROBOTS: {
-name: "Робототехнические системы",
-full: "",
-desc: "Проектирование и программирование промышленной робототехники и манипуляторов.",
-secret: "TRANSFORMER 🤖",
-map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
-}
-};
+  const faculties = {
+    SE: {
+      name: "Программная инженерия",
+      full: "",
+      desc: "Разработка ПО, архитектура сложных систем, алгоритмы и современные языки программирования.",
+      secret: "CPLUSPLUS 💻",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    IT: {
+      name: "Информационные системы и технологии",
+      full: "",
+      desc: "Внедрение IT-решений, САПР и цифровизация процессов в проектировании и производстве.",
+      secret: "CYBER_SYS ⚡",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    AUT_PRIB: {
+      name: "Автоматизация в приборостроении и радиоэлектронике",
+      full: "",
+      desc: "Создание умных приборов, микроэлектроника, датчики и автоматизированный контроль.",
+      secret: "SENSORS 🔬",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    AUT_ENERG: {
+      name: "Автоматизация в энергетике",
+      full: "",
+      desc: "Управление энергосетями, автоматика электростанций и энергосбережение.",
+      secret: "ENERGY_PRO 💡",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    AUT_DRIVE: {
+      name: "Автоматизированные электроприводы",
+      full: "",
+      desc: "Современные электроприводы, системы управления движением и мехатроника.",
+      secret: "ROBOT_DRIVE ⚙️",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    ROBOTS: {
+      name: "Робототехнические системы",
+      full: "",
+      desc: "Проектирование и программирование промышленной робототехники и манипуляторов.",
+      secret: "TRANSFORMER 🤖",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    }
+  };
 
-const questions = [
-{
-title: "1. Что из этого тебе ближе всего по душе?",
-options: [
-{ text: "Писать чистый код, создавать приложения и алгоритмы", facs: ["SE"], icon: "💻" },
-{ text: "Собирать схемы, паять микросхемы и работать с радиоэлектроникой", facs: ["AUT_PRIB"], icon: "🔌" },
-{ text: "Программировать промышленные манипуляторы и роботов", facs: ["ROBOTS"], icon: "🤖" },
-{ text: "Настраивать сложные цифровые системы для заводов и предприятий", facs: ["IT", "AUT_DRIVE"], icon: "🏭" }
-]
-},
-{
-title: "2. Какой школьный предмет или область тебе интереснее?",
-options: [
-{ text: "Информатика, логика и дискретная математика", facs: ["SE", "IT"], icon: "🧮" },
-{ text: "Физика, электричество и магнетизм", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "⚡" },
-{ text: "Механика, кинематика и черчение", facs: ["ROBOTS", "AUT_DRIVE"], icon: "⚙️" },
-{ text: "Компьютерное моделирование и проектирование", facs: ["IT", "ROBOTS"], icon: "🖥️" }
-]
-},
-{
-title: "3. Какую задачу ты бы с удовольствием решал целый день?",
-options: [
-{ text: "Искать и исправлять баги в программном коде", facs: ["SE"], icon: "🔍" },
-{ text: "Оптимизировать работу мощного электропривода или станка", facs: ["AUT_DRIVE"], icon: "⚡" },
-{ text: "Заставлять робота выполнять точные физические действия", facs: ["ROBOTS"], icon: "🦾" },
-{ text: "Проектировать автоматику для энергосистемы или завода", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "🔋" }
-]
-},
-{
-title: "4. Где ты видишь своё идеальное рабочее место?",
-options: [
-{ text: "В кресле IT-компании за разработкой крупного софта", facs: ["SE", "IT"], icon: "🏢" },
-{ text: "В инновационной лаборатории робототехники", facs: ["ROBOTS"], icon: "🔬" },
-{ text: "На высокотехнологичном производстве с умными конвейерами", facs: ["AUT_DRIVE", "IT"], icon: "🏗️" },
-{ text: "На крупнейших объектах энергетики и приборостроения", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "💡" }
-]
-},
-{
-title: "5. Какая технология вызывает у тебя наибольший восторг?",
-options: [
-{ text: "Искусственный интеллект и облачные базы данных", facs: ["SE", "IT"], icon: "🧠" },
-{ text: "Автономные беспилотные аппараты и манипуляторы", facs: ["ROBOTS"], icon: "🛸" },
-{ text: "Умные датчики, микроконтроллеры и IoT-устройства", facs: ["AUT_PRIB"], icon: "📡" },
-{ text: "Возобновляемая энергетика и автоматика энергосистем", facs: ["AUT_ENERG"], icon: "☀️" }
-]
-},
-{
-title: "6. Какой формат практической работы тебе ближе?",
-options: [
-{ text: "Хакатоны, репозитории на GitHub и разработка приложений", facs: ["SE"], icon: "🌐" },
-{ text: "Интерфейсы САПР, проектирование баз данных и производство", facs: ["IT"], icon: "🗂️" },
-{ text: "Настройка плат, осциллографы и микроэлектроника", facs: ["AUT_PRIB"], icon: "🛠️" },
-{ text: "Сборка механических узлов, датчиков и тестирование роботов", facs: ["ROBOTS", "AUT_DRIVE"], icon: "🔩" }
-]
-},
-{
-title: "7. Какую роль в технологическом проекте ты бы выбрал?",
-options: [
-{ text: "Главный архитектор программного обеспечения", facs: ["SE"], icon: "👑" },
-{ text: "Инженер по интеграции софта и железа", facs: ["IT", "AUT_PRIB"], icon: "🔗" },
-{ text: "Специалист по управлению движением и приводами", facs: ["AUT_DRIVE"], icon: "🎯" },
-{ text: "Разработчик алгоритмов управления для роботов", facs: ["ROBOTS"], icon: "🤖" }
-]
-},
-{
-title: "8. Как ты относишься к физическому миру вокруг нас?",
-options: [
-{ text: "Мне интереснее виртуальный мир и чистый код", facs: ["SE"], icon: "💻" },
-{ text: "Хочу управлять физическими процессами с помощью компьютеров", facs: ["IT", "AUT_ENERG"], icon: "📊" },
-{ text: "Хочу создавать физические устройства, которые оживают", facs: ["AUT_PRIB", "ROBOTS"], icon: "⚙️" },
-{ text: "Люблю мощные электромеханические системы и моторы", facs: ["AUT_DRIVE"], icon: "⚡" }
-]
-},
-{
-title: "9. Какую задачу автоматизации ты считаешь самой крутой?",
-options: [
-{ text: "Создание умного сервиса или платформы для миллионов пользователей", facs: ["SE", "IT"], icon: "🌍" },
-{ text: "Полная автономность завода без участия человека", facs: ["AUT_DRIVE", "AUT_ENERG"], icon: "🏭" },
-{ text: "Создание робота-помощника или промышленного манипулятора", facs: ["ROBOTS"], icon: "🤖" },
-{ text: "Разработка сверхточного медицинского или измерительного прибора", facs: ["AUT_PRIB"], icon: "🩺" }
-]
-},
-{
-title: "10. Что для тебя главное в будущей инженерной карьере?",
-options: [
-{ text: "Интересные IT-проекты, высокая зарплата и свобода удалёнки", facs: ["SE", "IT"], icon: "💎" },
-{ text: "Работа с передовым «железом», роботами и станками с ЧПУ", facs: ["ROBOTS", "AUT_DRIVE"], icon: "🚀" },
-{ text: "Участие в создании наукоёмких приборов и микроэлектроники", facs: ["AUT_PRIB"], icon: "🔬" },
-{ text: "Управление критически важными энергетическими объектами страны", facs: ["AUT_ENERG"], icon: "⚡" }
-]
-}
-];
+  const questions = [
+    {
+      title: "1. Что из этого тебе ближе всего по душе?",
+      options: [
+        { text: "Писать чистый код, создавать приложения и алгоритмы", facs: ["SE"], icon: "💻" },
+        { text: "Собирать схемы, паять микросхемы и работать с радиоэлектроникой", facs: ["AUT_PRIB"], icon: "🔌" },
+        { text: "Программировать промышленные манипуляторы и роботов", facs: ["ROBOTS"], icon: "🤖" },
+        { text: "Настраивать сложные цифровые системы для заводов и предприятий", facs: ["IT", "AUT_DRIVE"], icon: "🏭" }
+      ]
+    },
+    {
+      title: "2. Какой школьный предмет или область тебе интереснее?",
+      options: [
+        { text: "Информатика, логика и дискретная математика", facs: ["SE", "IT"], icon: "🧮" },
+        { text: "Физика, электричество и магнетизм", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "⚡" },
+        { text: "Механика, кинематика и черчение", facs: ["ROBOTS", "AUT_DRIVE"], icon: "⚙️" },
+        { text: "Компьютерное моделирование и проектирование", facs: ["IT", "ROBOTS"], icon: "🖥️" }
+      ]
+    },
+    {
+      title: "3. Какую задачу ты бы с удовольствием решал целый день?",
+      options: [
+        { text: "Искать и исправлять баги в программном коде", facs: ["SE"], icon: "🔍" },
+        { text: "Оптимизировать работу мощного электропривода или станка", facs: ["AUT_DRIVE"], icon: "⚡" },
+        { text: "Заставлять робота выполнять точные физические действия", facs: ["ROBOTS"], icon: "🦾" },
+        { text: "Проектировать автоматику для энергосистемы или завода", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "🔋" }
+      ]
+    },
+    {
+      title: "4. Где ты видишь своё идеальное рабочее место?",
+      options: [
+        { text: "В кресле IT-компании за разработкой крупного софта", facs: ["SE", "IT"], icon: "🏢" },
+        { text: "В инновационной лаборатории робототехники", facs: ["ROBOTS"], icon: "🔬" },
+        { text: "На высокотехнологичном производстве с умными конвейерами", facs: ["AUT_DRIVE", "IT"], icon: "🏗️" },
+        { text: "На крупнейших объектах энергетики и приборостроения", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "💡" }
+      ]
+    },
+    {
+      title: "5. Какая технология вызывает у тебя наибольший восторг?",
+      options: [
+        { text: "Искусственный интеллект и облачные базы данных", facs: ["SE", "IT"], icon: "🧠" },
+        { text: "Автономные беспилотные аппараты и манипуляторы", facs: ["ROBOTS"], icon: "🛸" },
+        { text: "Умные датчики, микроконтроллеры и IoT-устройства", facs: ["AUT_PRIB"], icon: "📡" },
+        { text: "Возобновляемая энергетика и автоматика энергосистем", facs: ["AUT_ENERG"], icon: "☀️" }
+      ]
+    },
+    {
+      title: "6. Какой формат практической работы тебе ближе?",
+      options: [
+        { text: "Хакатоны, репозитории на GitHub и разработка приложений", facs: ["SE"], icon: "🌐" },
+        { text: "Интерфейсы САПР, проектирование баз данных и производство", facs: ["IT"], icon: "🗂️" },
+        { text: "Настройка плат, осциллографы и микроэлектроника", facs: ["AUT_PRIB"], icon: "🛠️" },
+        { text: "Сборка механических узлов, датчиков и тестирование роботов", facs: ["ROBOTS", "AUT_DRIVE"], icon: "🔩" }
+      ]
+    },
+    {
+      title: "7. Какую роль в технологическом проекте ты бы выбрал?",
+      options: [
+        { text: "Главный архитектор программного обеспечения", facs: ["SE"], icon: "👑" },
+        { text: "Инженер по интеграции софта и железа", facs: ["IT", "AUT_PRIB"], icon: "🔗" },
+        { text: "Специалист по управлению движением и приводами", facs: ["AUT_DRIVE"], icon: "🎯" },
+        { text: "Разработчик алгоритмов управления для роботов", facs: ["ROBOTS"], icon: "🤖" }
+      ]
+    },
+    {
+      title: "8. Как ты относишься к физическому миру вокруг нас?",
+      options: [
+        { text: "Мне интереснее виртуальный мир и чистый код", facs: ["SE"], icon: "💻" },
+        { text: "Хочу управлять физическими процессами с помощью компьютеров", facs: ["IT", "AUT_ENERG"], icon: "📊" },
+        { text: "Хочу создавать физические устройства, которые оживают", facs: ["AUT_PRIB", "ROBOTS"], icon: "⚙️" },
+        { text: "Люблю мощные электромеханические системы и моторы", facs: ["AUT_DRIVE"], icon: "⚡" }
+      ]
+    },
+    {
+      title: "9. Какую задачу автоматизации ты считаешь самой крутой?",
+      options: [
+        { text: "Создание умного сервиса или платформы для миллионов пользователей", facs: ["SE", "IT"], icon: "🌍" },
+        { text: "Полная автономность завода без участия человека", facs: ["AUT_DRIVE", "AUT_ENERG"], icon: "🏭" },
+        { text: "Создание робота-помощника или промышленного манипулятора", facs: ["ROBOTS"], icon: "🤖" },
+        { text: "Разработка сверхточного медицинского или измерительного прибора", facs: ["AUT_PRIB"], icon: "🩺" }
+      ]
+    },
+    {
+      title: "10. Что для тебя главное в будущей инженерной карьере?",
+      options: [
+        { text: "Интересные IT-проекты, высокая зарплата и свобода удалёнки", facs: ["SE", "IT"], icon: "💎" },
+        { text: "Работа с передовым «железом», роботами и станками с ЧПУ", facs: ["ROBOTS", "AUT_DRIVE"], icon: "🚀" },
+        { text: "Участие в создании наукоёмких приборов и микроэлектроники", facs: ["AUT_PRIB"], icon: "🔬" },
+        { text: "Управление критически важными энергетическими объектами страны", facs: ["AUT_ENERG"], icon: "⚡" }
+      ]
+    }
+  ];
 
-let currentQuestion = 0;
-let scores = {};
-let applicantData = null;
+  let currentQuestion = 0;
+  let scores = {};
+  let applicantData = null;
 
-function initScores() {
-scores = {};
-Object.keys(faculties).forEach(f => scores[f] = 0);
-}
+  function initScores() {
+    scores = {};
+    Object.keys(faculties).forEach(f => scores[f] = 0);
+  }
 
-function validateApplicantForm() {
-const name = document.getElementById('applicant-name').value.trim();
-const stage = document.getElementById('applicant-stage').value.trim();
-const school = document.getElementById('applicant-school').value.trim();
-const contact = document.getElementById('applicant-contact').value.trim();
-const consent = document.getElementById('applicant-consent').checked;
-const errorEl = document.getElementById('form-error');
+  function validateApplicantForm() {
+    const name = document.getElementById('applicant-name').value.trim();
+    const stage = document.getElementById('applicant-stage').value.trim();
+    const school = document.getElementById('applicant-school').value.trim();
+    const contact = document.getElementById('applicant-contact').value.trim();
+    const consent = document.getElementById('applicant-consent').checked;
+    const errorEl = document.getElementById('form-error');
 
-if (name.length < 2) {
-errorEl.innerText = 'Укажи имя и фамилию.';
-return null;
-}
-if (!stage) {
-errorEl.innerText = 'Выбери класс или уровень образования.';
-return null;
-}
-if (contact.length < 3) {
-errorEl.innerText = 'Укажи телефон или @username для связи.';
-return null;
-}
-if (!consent) {
-errorEl.innerText = 'Подтверди согласие на обработку данных.';
-return null;
-}
+    if (name.length < 2) {
+      errorEl.innerText = 'Укажи имя и фамилию.';
+      return null;
+    }
+    if (!stage) {
+      errorEl.innerText = 'Выбери класс или уровень образования.';
+      return null;
+    }
+    if (contact.length < 3) {
+      errorEl.innerText = 'Укажи телефон или @username для связи.';
+      return null;
+    }
+    if (!consent) {
+      errorEl.innerText = 'Подтверди согласие на обработку данных.';
+      return null;
+    }
 
-errorEl.innerText = '';
-const tgUser = tg?.initDataUnsafe?.user || null;
+    errorEl.innerText = '';
+    const tgWebApp = window.Telegram?.WebApp;
+    const tgUser = tgWebApp?.initDataUnsafe?.user || null;
 
-return {
-name,
-stage,
-school,
-contact,
-consent: true,
-tg_user_id: tgUser?.id || '',
-tg_username: tgUser?.username || '',
-submitted_at: new Date().toISOString()
-};
-}
+    return {
+      name,
+      stage,
+      school,
+      contact,
+      consent: true,
+      tg_user_id: tgUser?.id || '',
+      tg_username: tgUser?.username || '',
+      submitted_at: new Date().toISOString()
+    };
+  }
 
-function startQuiz() {
-const data = validateApplicantForm();
-if (!data) return;
+  function startQuiz() {
+    const data = validateApplicantForm();
+    if (!data) return;
 
-applicantData = data;
-initScores();
-currentQuestion = 0;
-document.getElementById('start-screen').classList.add('hidden');
-document.getElementById('result-screen').classList.add('hidden');
-document.getElementById('quiz-screen').classList.remove('hidden');
-window.scrollTo(0, 0);
-renderQuestion();
-}
+    applicantData = data;
+    initScores();
+    currentQuestion = 0;
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+    window.scrollTo(0, 0);
+    renderQuestion();
+  }
 
-function renderQuestion() {
-const q = questions[currentQuestion];
-document.getElementById('question-step').innerText = `Вопрос ${currentQuestion + 1} из 10`;
-document.getElementById('question-title').innerText = q.title;
-document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+  function renderQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById('question-step').innerText = `Вопрос ${currentQuestion + 1} из 10`;
+    document.getElementById('question-title').innerText = q.title;
+    document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
 
-const container = document.getElementById('options-container');
-container.innerHTML = '';
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
 
-q.options.forEach(opt => {
-const btn = document.createElement('button');
-btn.className = 'option-btn';
-btn.type = 'button';
-btn.innerHTML = `<span class="option-icon">${opt.icon}</span> <span>${opt.text}</span>`;
-btn.addEventListener('click', () => selectOption(opt.facs));
-container.appendChild(btn);
-});
-}
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.type = 'button';
+      btn.innerHTML = `<span class="option-icon">${opt.icon}</span> <span>${opt.text}</span>`;
+      btn.addEventListener('click', () => selectOption(opt.facs));
+      container.appendChild(btn);
+    });
+  }
 
-function selectOption(facList) {
-if (tg?.HapticFeedback) {
-tg.HapticFeedback.impactOccurred('light');
-}
-facList.forEach(fac => {
-if (scores[fac] !== undefined) scores[fac] += 2;
-});
+  function selectOption(facList) {
+    if (tg?.HapticFeedback) {
+      tg.HapticFeedback.impactOccurred('light');
+    }
+    facList.forEach(fac => {
+      if (scores[fac] !== undefined) scores[fac] += 2;
+    });
 
-currentQuestion++;
+    currentQuestion++;
 
-if (currentQuestion < questions.length) {
-renderQuestion();
-} else {
-showResults();
-}
-}
+    if (currentQuestion < questions.length) {
+      renderQuestion();
+    } else {
+      showResults();
+    }
+  }
 
-function showResults() {
-document.getElementById('quiz-screen').classList.add('hidden');
-document.getElementById('result-screen').classList.remove('hidden');
-window.scrollTo(0, 0);
+  function showResults() {
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.remove('hidden');
+    window.scrollTo(0, 0);
 
-let bestFac = 'SE';
-let maxScore = -1;
-for (const [key, val] of Object.entries(scores)) {
-if (val > maxScore) {
-maxScore = val;
-bestFac = key;
-}
-}
+    let bestFac = 'SE';
+    let maxScore = -1;
+    for (const [key, val] of Object.entries(scores)) {
+      if (val > maxScore) {
+        maxScore = val;
+        bestFac = key;
+      }
+    }
 
-const fac = faculties[bestFac];
-document.getElementById('faculty-title').innerText = fac.name;
-document.getElementById('faculty-desc').innerText = fac.full ? `${fac.full} • ${fac.desc}` : fac.desc;
-const percent = Math.min(99, Math.max(82, 80 + maxScore * 2));
-document.getElementById('match-score').innerText = `${percent}%`;
-document.getElementById('map-link').href = fac.map;
-document.getElementById('secret-word-text').innerText = fac.secret;
+    const fac = faculties[bestFac];
+    document.getElementById('faculty-title').innerText = fac.name;
+    document.getElementById('faculty-desc').innerText = fac.full ? `${fac.full} • ${fac.desc}` : fac.desc;
+    const percent = Math.min(99, Math.max(82, 80 + maxScore * 2));
+    document.getElementById('match-score').innerText = `${percent}%`;
+    document.getElementById('map-link').href = fac.map;
+    document.getElementById('secret-word-text').innerText = fac.secret;
 
-sendVoteToSheet(fac.name, percent, fac.secret);
-loadStats();
-}
+    sendVoteToSheet(fac.name, percent, fac.secret);
+    setTimeout(loadStats, 900);
+  }
 
-function sendVoteToSheet(specialtyName, matchPercent, secretWord) {
-if (!WEB_APP_URL) return;
-const payload = {
-faculty: specialtyName,
-match_percent: matchPercent,
-secret_word: secretWord,
-applicant: applicantData || {}
-};
+  function sendVoteToSheet(specialtyName, matchPercent, secretWord) {
+    if (!WEB_APP_URL) return;
+    const payload = {
+      faculty: specialtyName,
+      match_percent: matchPercent,
+      secret_word: secretWord,
+      applicant: applicantData || {}
+    };
+    const body = JSON.stringify(payload);
 
-fetch(WEB_APP_URL, {
-method: 'POST',
-mode: 'no-cors',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify(payload)
-}).catch(err => console.log('Stat send error:', err));
-}
+    fetch(WEB_APP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body
+    }).catch(err => {
+      console.error('Stat send error:', err);
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(WEB_APP_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+      }
+    });
+  }
 
-function loadStats() {
-const container = document.getElementById('stats-content');
-container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Загрузка рейтинга...</p>';
+  function loadStats() {
+    const container = document.getElementById('stats-content');
+    container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Загрузка рейтинга...</p>';
 
-fetch(WEB_APP_URL)
-.then(res => res.json())
-.then(data => {
-if (!data || data.length === 0) {
-container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Будь первым, кто прошел опрос!</p>';
-return;
-}
+    fetch(`${WEB_APP_URL}?t=${Date.now()}`)
+      .then(res => res.json())
+      .then(data => {
+        if (!data || data.length === 0) {
+          container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Будь первым, кто прошел опрос!</p>';
+          return;
+        }
 
-const totalVotes = data.reduce((sum, item) => sum + item.count, 0);
-let html = '';
+        const totalVotes = data.reduce((sum, item) => sum + item.count, 0);
+        let html = '';
 
-data.forEach((item) => {
-const percentage = totalVotes > 0 ? Math.round((item.count / totalVotes) * 100) : 0;
+        data.forEach((item) => {
+          const percentage = totalVotes > 0 ? Math.round((item.count / totalVotes) * 100) : 0;
 
-html += `
-<div class="stat-item">
-<div class="stat-header">
-<span class="stat-name">${item.faculty}</span>
-<span class="stat-count">${percentage}% <span style="color: var(--hint-color); font-weight: 400; font-size: 11px;">(${item.count} чел.)</span></span>
-</div>
-<div class="stat-bar-bg">
-<div class="stat-bar-fill" style="width: ${percentage}%;"></div>
-</div>
-</div>
-`;
-});
+          html += `
+            <div class="stat-item">
+              <div class="stat-header">
+                <span class="stat-name">${item.faculty}</span>
+                <span class="stat-count">${percentage}% <span style="color: var(--hint-color); font-weight: 400; font-size: 11px;">(${item.count} чел.)</span></span>
+              </div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill" style="width: ${percentage}%;"></div>
+              </div>
+            </div>
+          `;
+        });
 
-container.innerHTML = html;
-})
-.catch(err => {
-container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Рейтинг станет доступен после первых прохождений.</p>';
-});
-}
+        container.innerHTML = html;
+      })
+      .catch(err => {
+        console.error('Stats load error:', err);
+        container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Рейтинг станет доступен после первых прохождений.</p>';
+      });
+  }
 
-function restartQuiz() {
-initScores();
-currentQuestion = 0;
-applicantData = null;
-document.getElementById('applicant-form').reset();
-document.getElementById('form-error').innerText = '';
-document.getElementById('result-screen').classList.add('hidden');
-document.getElementById('quiz-screen').classList.add('hidden');
-document.getElementById('start-screen').classList.remove('hidden');
-window.scrollTo(0, 0);
-}
+  function restartQuiz() {
+    initScores();
+    currentQuestion = 0;
+    applicantData = null;
+    document.getElementById('applicant-form').reset();
+    document.getElementById('form-error').innerText = '';
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('start-screen').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
 
-document.getElementById('start-btn').addEventListener('click', startQuiz);
-document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+  document.getElementById('start-btn').addEventListener('click', startQuiz);
+  document.getElementById('restart-btn').addEventListener('click', restartQuiz);
 
-initScores();
+  initScores();
 });
 </script>
 </body>
