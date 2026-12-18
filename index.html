@@ -112,6 +112,15 @@ p.subtitle {
   margin-bottom: 14px;
 }
 
+.step-indicator {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
 .form-group {
   margin-bottom: 12px;
 }
@@ -167,6 +176,12 @@ p.subtitle {
 .consent-row input {
   margin-top: 2px;
   accent-color: var(--primary-color);
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .progress-container {
@@ -397,48 +412,90 @@ p.subtitle {
       </div>
       <span class="badge">ФИТР БНТУ • День Открытых Дверей</span>
       <h1>Какое направление ФИТР тебе подходит?</h1>
-      <p class="subtitle">Заполни короткую анкету, пройди 10 вопросов и назови кодовое слово волонтёрам!</p>
+      <p class="subtitle">Заполни анкету по шагам, пройди 10 вопросов и назови кодовое слово волонтёрам!</p>
     </div>
 
     <form id="applicant-form" class="applicant-form" novalidate>
-      <div class="form-group">
-        <label class="form-label" for="applicant-name">Имя и фамилия *</label>
-        <input id="applicant-name" class="form-input" type="text" placeholder="Например: Алексей Иванов" required>
+      <!-- ШАГ 1: ФИО и пол -->
+      <div id="form-step-1">
+        <div class="step-indicator">Шаг 1 из 2 • Основное</div>
+
+        <div class="form-group">
+          <label class="form-label" for="applicant-name">Имя и фамилия *</label>
+          <input id="applicant-name" class="form-input" type="text" placeholder="Например: Алексей Иванов" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="applicant-gender">Пол *</label>
+          <select id="applicant-gender" class="form-select" required>
+            <option value="">Выбери вариант</option>
+            <option value="Мужской">Мужской</option>
+            <option value="Женский">Женский</option>
+          </select>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="applicant-stage">Класс / уровень образования *</label>
-        <select id="applicant-stage" class="form-select" required>
-          <option value="">Выбери вариант</option>
-          <option value="9 класс">9 класс</option>
-          <option value="10 класс">10 класс</option>
-          <option value="11 класс">11 класс</option>
-          <option value="ССО / колледж">ССО / колледж</option>
-          <option value="Другое">Другое</option>
-        </select>
-      </div>
+      <!-- ШАГ 2: Остальная информация -->
+      <div id="form-step-2" class="hidden">
+        <div class="step-indicator">Шаг 2 из 2 • Учёба и связь</div>
 
-      <div class="form-group">
-        <label class="form-label" for="applicant-school">Город / школа или колледж</label>
-        <input id="applicant-school" class="form-input" type="text" placeholder="Например: Минск, гимназия №12">
-      </div>
+        <div class="form-group">
+          <label class="form-label" for="applicant-stage">Класс / уровень образования *</label>
+          <select id="applicant-stage" class="form-select" required>
+            <option value="">Выбери вариант</option>
+            <option value="9 класс">9 класс</option>
+            <option value="10 класс">10 класс</option>
+            <option value="11 класс">11 класс</option>
+            <option value="ССО / колледж">ССО / колледж</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
 
-      <div class="form-group">
-        <label class="form-label" for="applicant-contact">Телефон или @username для связи *</label>
-        <input id="applicant-contact" class="form-input" type="text" placeholder="+375 (29) ... или @username" required>
-      </div>
+        <div class="form-group">
+          <label class="form-label" for="applicant-admission">Способ поступления *</label>
+          <select id="applicant-admission" class="form-select" required>
+            <option value="">Выбери вариант</option>
+            <option value="ЦЭ / ЦТ">ЦЭ / ЦТ</option>
+            <option value="Целевой договор">Целевой договор</option>
+            <option value="По результатам олимпиад / без экзаменов">По результатам олимпиад / без экзаменов</option>
+            <option value="После колледжа (сокращённая форма)">После колледжа (сокращённая форма)</option>
+            <option value="Ещё не определился">Ещё не определился</option>
+          </select>
+        </div>
 
-      <label class="consent-row">
-        <input id="applicant-consent" type="checkbox" required>
-        <span>Согласен на обработку данных приёмной комиссией / оргкомитетом ФИТР БНТУ</span>
-      </label>
+        <div class="form-group">
+          <label class="form-label" for="applicant-school">Город / школа или колледж</label>
+          <input id="applicant-school" class="form-input" type="text" placeholder="Например: Минск, гимназия №12">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="applicant-contact">Телефон или @username для связи *</label>
+          <input id="applicant-contact" class="form-input" type="text" placeholder="+375 (29) ... или @username" required>
+        </div>
+
+        <label class="consent-row">
+          <input id="applicant-consent" type="checkbox" required>
+          <span>Согласен на обработку данных приёмной комиссией / оргкомитетом ФИТР БНТУ</span>
+        </label>
+      </div>
 
       <div id="form-error" class="form-error"></div>
     </form>
 
-    <button id="start-btn" class="btn-action" type="button">
-      <span>Пройти тест (10 вопросов)</span> 🚀
-    </button>
+    <div id="step-1-actions" class="form-actions">
+      <button id="next-step-btn" class="btn-action" type="button">
+        <span>Далее</span> →
+      </button>
+    </div>
+
+    <div id="step-2-actions" class="form-actions hidden">
+      <button id="start-btn" class="btn-action" type="button">
+        <span>Пройти тест (10 вопросов)</span> 🚀
+      </button>
+      <button id="prev-step-btn" class="btn-action btn-secondary" type="button">
+        ← Назад
+      </button>
+    </div>
   </div>
 
   <!-- QUIZ SCREEN -->
@@ -457,7 +514,7 @@ p.subtitle {
   <div id="result-screen" class="card hidden">
     <div class="header" style="margin-bottom: 12px;">
       <div class="match-circle">
-        <span id="match-score" class="match-score">98%</span>
+        <span id="match-score" class="match-score">84%</span>
         <span style="font-size: 9px; text-transform: uppercase;">мэтч</span>
       </div>
       <span class="badge">Твоя будущая специальность</span>
@@ -657,20 +714,66 @@ document.addEventListener("DOMContentLoaded", function () {
     Object.keys(faculties).forEach(f => scores[f] = 0);
   }
 
-  function validateApplicantForm() {
+  function showFormStep(step) {
+    const step1 = document.getElementById('form-step-1');
+    const step2 = document.getElementById('form-step-2');
+    const actions1 = document.getElementById('step-1-actions');
+    const actions2 = document.getElementById('step-2-actions');
+    const errorEl = document.getElementById('form-error');
+
+    errorEl.innerText = '';
+    if (step === 1) {
+      step1.classList.remove('hidden');
+      actions1.classList.remove('hidden');
+      step2.classList.add('hidden');
+      actions2.classList.add('hidden');
+    } else {
+      step1.classList.add('hidden');
+      actions1.classList.add('hidden');
+      step2.classList.remove('hidden');
+      actions2.classList.remove('hidden');
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function validateStep1() {
     const name = document.getElementById('applicant-name').value.trim();
+    const gender = document.getElementById('applicant-gender').value.trim();
+    const errorEl = document.getElementById('form-error');
+
+    if (name.length < 2) {
+      errorEl.innerText = 'Укажи имя и фамилию.';
+      return false;
+    }
+    if (!gender) {
+      errorEl.innerText = 'Выбери пол.';
+      return false;
+    }
+    errorEl.innerText = '';
+    return true;
+  }
+
+  function validateApplicantForm() {
+    if (!validateStep1()) {
+      showFormStep(1);
+      return null;
+    }
+
+    const name = document.getElementById('applicant-name').value.trim();
+    const gender = document.getElementById('applicant-gender').value.trim();
     const stage = document.getElementById('applicant-stage').value.trim();
+    const admission = document.getElementById('applicant-admission').value.trim();
     const school = document.getElementById('applicant-school').value.trim();
     const contact = document.getElementById('applicant-contact').value.trim();
     const consent = document.getElementById('applicant-consent').checked;
     const errorEl = document.getElementById('form-error');
 
-    if (name.length < 2) {
-      errorEl.innerText = 'Укажи имя и фамилию.';
-      return null;
-    }
     if (!stage) {
       errorEl.innerText = 'Выбери класс или уровень образования.';
+      return null;
+    }
+    if (!admission) {
+      errorEl.innerText = 'Выбери способ поступления.';
       return null;
     }
     if (contact.length < 3) {
@@ -688,7 +791,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     return {
       name,
+      gender,
       stage,
+      admission_path: admission,
       school,
       contact,
       consent: true,
@@ -755,17 +860,27 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let bestFac = 'SE';
     let maxScore = -1;
+    let secondScore = -1;
+
     for (const [key, val] of Object.entries(scores)) {
       if (val > maxScore) {
+        secondScore = maxScore;
         maxScore = val;
         bestFac = key;
+      } else if (val > secondScore) {
+        secondScore = val;
       }
     }
 
     const fac = faculties[bestFac];
     document.getElementById('faculty-title').innerText = fac.name;
     document.getElementById('faculty-desc').innerText = fac.full ? `${fac.full} • ${fac.desc}` : fac.desc;
-    const percent = Math.min(99, Math.max(82, 80 + maxScore * 2));
+
+    const totalScore = Object.values(scores).reduce((sum, val) => sum + val, 0);
+    const share = totalScore > 0 ? maxScore / totalScore : 0;
+    const gap = Math.max(0, maxScore - (secondScore < 0 ? 0 : secondScore));
+    const percent = Math.min(94, Math.max(56, Math.round(48 + share * 32 + gap * 1.1)));
+
     document.getElementById('match-score').innerText = `${percent}%`;
     document.getElementById('map-link').href = fac.map;
     document.getElementById('secret-word-text').innerText = fac.secret;
@@ -842,12 +957,17 @@ document.addEventListener("DOMContentLoaded", function () {
     applicantData = null;
     document.getElementById('applicant-form').reset();
     document.getElementById('form-error').innerText = '';
+    showFormStep(1);
     document.getElementById('result-screen').classList.add('hidden');
     document.getElementById('quiz-screen').classList.add('hidden');
     document.getElementById('start-screen').classList.remove('hidden');
     window.scrollTo(0, 0);
   }
 
+  document.getElementById('next-step-btn').addEventListener('click', () => {
+    if (validateStep1()) showFormStep(2);
+  });
+  document.getElementById('prev-step-btn').addEventListener('click', () => showFormStep(1));
   document.getElementById('start-btn').addEventListener('click', startQuiz);
   document.getElementById('restart-btn').addEventListener('click', restartQuiz);
 
