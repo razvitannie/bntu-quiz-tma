@@ -1,1 +1,433 @@
+<script>
+const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz2EZRfHDSgQAjbtaEDk2v2HgqMAf8A43nO9me2CLwGS8eEwSmqRAgJ4A9Ve8O1x05d/exec';
 
+document.addEventListener("DOMContentLoaded", function () {
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    try {
+      tg.ready();
+      tg.expand();
+      const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+      if (tgUser) {
+        const nameInput = document.getElementById('applicant-name');
+        const contactInput = document.getElementById('applicant-contact');
+        if (nameInput && !nameInput.value) {
+          nameInput.value = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
+        }
+        if (contactInput && !contactInput.value && tgUser.username) {
+          contactInput.value = '@' + tgUser.username;
+        }
+      }
+    } catch (e) {
+      console.warn('TG init warning:', e);
+    }
+  }
+
+  const faculties = {
+    SE: {
+      name: "Программная инженерия",
+      full: "",
+      desc: "Разработка ПО, архитектура сложных систем, алгоритмы и современные языки программирования.",
+      secret: "CPLUSPLUS 💻",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    IT: {
+      name: "Информационные системы и технологии",
+      full: "",
+      desc: "Внедрение IT-решений, САПР и цифровизация процессов в проектировании и производстве.",
+      secret: "CYBER_SYS ⚡",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    AUT_PRIB: {
+      name: "Автоматизация в приборостроении и радиоэлектронике",
+      full: "",
+      desc: "Создание умных приборов, микроэлектроника, датчики и автоматизированный контроль.",
+      secret: "SENSORS 🔬",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    AUT_ENERG: {
+      name: "Автоматизация в энергетике",
+      full: "",
+      desc: "Управление энергосетями, автоматика электростанций и энергосбережение.",
+      secret: "ENERGY_PRO 💡",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    AUT_DRIVE: {
+      name: "Автоматизированные электроприводы",
+      full: "",
+      desc: "Современные электроприводы, системы управления движением и мехатроника.",
+      secret: "ROBOT_DRIVE ⚙️",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    },
+    ROBOTS: {
+      name: "Робототехнические системы",
+      full: "",
+      desc: "Проектирование и программирование промышленной робототехники и манипуляторов.",
+      secret: "TRANSFORMER 🤖",
+      map: "https://yandex.by/maps/?text=Минск%2C%20улица%20Богдана%20Хмельницкого%2C%209"
+    }
+  };
+
+  const questions = [
+    {
+      title: "1. Что из этого тебе ближе всего по душе?",
+      options: [
+        { text: "Писать чистый код, создавать приложения и алгоритмы", facs: ["SE"], icon: "💻" },
+        { text: "Собирать схемы, паять микросхемы и работать с радиоэлектроникой", facs: ["AUT_PRIB"], icon: "🔌" },
+        { text: "Программировать промышленные манипуляторы и роботов", facs: ["ROBOTS"], icon: "🤖" },
+        { text: "Настраивать сложные цифровые системы для заводов и предприятий", facs: ["IT", "AUT_DRIVE"], icon: "🏭" }
+      ]
+    },
+    {
+      title: "2. Какой школьный предмет или область тебе интереснее?",
+      options: [
+        { text: "Информатика, логика и дискретная математика", facs: ["SE", "IT"], icon: "🧮" },
+        { text: "Физика, электричество и магнетизм", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "⚡" },
+        { text: "Механика, кинематика и черчение", facs: ["ROBOTS", "AUT_DRIVE"], icon: "⚙️" },
+        { text: "Компьютерное моделирование и проектирование", facs: ["IT", "ROBOTS"], icon: "🖥️" }
+      ]
+    },
+    {
+      title: "3. Какую задачу ты бы с удовольствием решал целый день?",
+      options: [
+        { text: "Искать и исправлять баги в программном коде", facs: ["SE"], icon: "🔍" },
+        { text: "Оптимизировать работу мощного электропривода или станка", facs: ["AUT_DRIVE"], icon: "⚡" },
+        { text: "Заставлять робота выполнять точные физические действия", facs: ["ROBOTS"], icon: "🦾" },
+        { text: "Проектировать автоматику для энергосистемы или завода", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "🔋" }
+      ]
+    },
+    {
+      title: "4. Где ты видишь своё идеальное рабочее место?",
+      options: [
+        { text: "В кресле IT-компании за разработкой крупного софта", facs: ["SE", "IT"], icon: "🏢" },
+        { text: "В инновационной лаборатории робототехники", facs: ["ROBOTS"], icon: "🔬" },
+        { text: "На высокотехнологичном производстве с умными конвейерами", facs: ["AUT_DRIVE", "IT"], icon: "🏗️" },
+        { text: "На крупнейших объектах энергетики и приборостроения", facs: ["AUT_ENERG", "AUT_PRIB"], icon: "💡" }
+      ]
+    },
+    {
+      title: "5. Какая технология вызывает у тебя наибольший восторг?",
+      options: [
+        { text: "Искусственный интеллект и облачные базы данных", facs: ["SE", "IT"], icon: "🧠" },
+        { text: "Автономные беспилотные аппараты и манипуляторы", facs: ["ROBOTS"], icon: "🛸" },
+        { text: "Умные датчики, микроконтроллеры и IoT-устройства", facs: ["AUT_PRIB"], icon: "📡" },
+        { text: "Возобновляемая энергетика и автоматика энергосистем", facs: ["AUT_ENERG"], icon: "☀️" }
+      ]
+    },
+    {
+      title: "6. Какой формат практической работы тебе ближе?",
+      options: [
+        { text: "Хакатоны, репозитории на GitHub и разработка приложений", facs: ["SE"], icon: "🌐" },
+        { text: "Интерфейсы САПР, проектирование баз данных и производство", facs: ["IT"], icon: "🗂️" },
+        { text: "Настройка плат, осциллографы и микроэлектроника", facs: ["AUT_PRIB"], icon: "🛠️" },
+        { text: "Сборка механических узлов, датчиков и тестирование роботов", facs: ["ROBOTS", "AUT_DRIVE"], icon: "🔩" }
+      ]
+    },
+    {
+      title: "7. Какую роль в технологическом проекте ты бы выбрал?",
+      options: [
+        { text: "Главный архитектор программного обеспечения", facs: ["SE"], icon: "👑" },
+        { text: "Инженер по интеграции софта и железа", facs: ["IT", "AUT_PRIB"], icon: "🔗" },
+        { text: "Специалист по управлению движением и приводами", facs: ["AUT_DRIVE"], icon: "🎯" },
+        { text: "Разработчик алгоритмов управления для роботов", facs: ["ROBOTS"], icon: "🤖" }
+      ]
+    },
+    {
+      title: "8. Как ты относишься к физическому миру вокруг нас?",
+      options: [
+        { text: "Мне интереснее виртуальный мир и чистый код", facs: ["SE"], icon: "💻" },
+        { text: "Хочу управлять физическими процессами с помощью компьютеров", facs: ["IT", "AUT_ENERG"], icon: "📊" },
+        { text: "Хочу создавать физические устройства, которые оживают", facs: ["AUT_PRIB", "ROBOTS"], icon: "⚙️" },
+        { text: "Люблю мощные электромеханические системы и моторы", facs: ["AUT_DRIVE"], icon: "⚡" }
+      ]
+    },
+    {
+      title: "9. Какую задачу автоматизации ты считаешь самой крутой?",
+      options: [
+        { text: "Создание умного сервиса или платформы для миллионов пользователей", facs: ["SE", "IT"], icon: "🌍" },
+        { text: "Полная автономность завода без участия человека", facs: ["AUT_DRIVE", "AUT_ENERG"], icon: "🏭" },
+        { text: "Создание робота-помощника или промышленного манипулятора", facs: ["ROBOTS"], icon: "🤖" },
+        { text: "Разработка сверхточного медицинского или измерительного прибора", facs: ["AUT_PRIB"], icon: "🩺" }
+      ]
+    },
+    {
+      title: "10. Что для тебя главное в будущей инженерной карьере?",
+      options: [
+        { text: "Интересные IT-проекты, высокая зарплата и свобода удалёнки", facs: ["SE", "IT"], icon: "💎" },
+        { text: "Работа с передовым «железом», роботами и станками с ЧПУ", facs: ["ROBOTS", "AUT_DRIVE"], icon: "🚀" },
+        { text: "Участие в создании наукоёмких приборов и микроэлектроники", facs: ["AUT_PRIB"], icon: "🔬" },
+        { text: "Управление критически важными энергетическими объектами страны", facs: ["AUT_ENERG"], icon: "⚡" }
+      ]
+    }
+  ];
+
+  let currentQuestion = 0;
+  let scores = {};
+  let applicantData = null;
+
+  function initScores() {
+    scores = {};
+    Object.keys(faculties).forEach(f => scores[f] = 0);
+  }
+
+  function showFormStep(step) {
+    const step1 = document.getElementById('form-step-1');
+    const step2 = document.getElementById('form-step-2');
+    const actions1 = document.getElementById('step-1-actions');
+    const actions2 = document.getElementById('step-2-actions');
+    const errorEl = document.getElementById('form-error');
+
+    if (errorEl) errorEl.innerText = '';
+    if (step === 1) {
+      step1?.classList.remove('hidden');
+      actions1?.classList.remove('hidden');
+      step2?.classList.add('hidden');
+      actions2?.classList.add('hidden');
+    } else {
+      step1?.classList.add('hidden');
+      actions1?.classList.add('hidden');
+      step2?.classList.remove('hidden');
+      actions2?.classList.remove('hidden');
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function validateStep1() {
+    const name = (document.getElementById('applicant-name')?.value || '').trim();
+    const gender = (document.getElementById('applicant-gender')?.value || '').trim();
+    const errorEl = document.getElementById('form-error');
+
+    if (name.length < 2) {
+      if (errorEl) errorEl.innerText = 'Укажи имя и фамилию.';
+      return false;
+    }
+    if (!gender) {
+      if (errorEl) errorEl.innerText = 'Выбери пол.';
+      return false;
+    }
+    if (errorEl) errorEl.innerText = '';
+    return true;
+  }
+
+  function validateApplicantForm() {
+    if (!validateStep1()) {
+      showFormStep(1);
+      return null;
+    }
+
+    const name = (document.getElementById('applicant-name')?.value || '').trim();
+    const gender = (document.getElementById('applicant-gender')?.value || '').trim();
+    const stage = (document.getElementById('applicant-stage')?.value || '').trim();
+    const admission = (document.getElementById('applicant-admission')?.value || '').trim();
+    const school = (document.getElementById('applicant-school')?.value || '').trim();
+    const contact = (document.getElementById('applicant-contact')?.value || '').trim();
+    const consent = Boolean(document.getElementById('applicant-consent')?.checked);
+    const errorEl = document.getElementById('form-error');
+
+    if (!stage) {
+      if (errorEl) errorEl.innerText = 'Выбери класс или уровень образования.';
+      return null;
+    }
+    if (!admission) {
+      if (errorEl) errorEl.innerText = 'Выбери способ поступления.';
+      return null;
+    }
+    if (contact.length < 3) {
+      if (errorEl) errorEl.innerText = 'Укажи телефон или @username для связи.';
+      return null;
+    }
+    if (!consent) {
+      if (errorEl) errorEl.innerText = 'Подтверди согласие на обработку данных.';
+      return null;
+    }
+
+    if (errorEl) errorEl.innerText = '';
+    const tgUser = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+
+    return {
+      name,
+      gender,
+      stage,
+      admission_path: admission,
+      school,
+      contact,
+      consent: true,
+      tg_user_id: tgUser?.id || '',
+      tg_username: tgUser?.username || '',
+      submitted_at: new Date().toISOString()
+    };
+  }
+
+  function startQuiz() {
+    const data = validateApplicantForm();
+    if (!data) return;
+
+    applicantData = data;
+    initScores();
+    currentQuestion = 0;
+    document.getElementById('start-screen')?.classList.add('hidden');
+    document.getElementById('result-screen')?.classList.add('hidden');
+    document.getElementById('quiz-screen')?.classList.remove('hidden');
+    window.scrollTo(0, 0);
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = questions[currentQuestion];
+    document.getElementById('question-step').innerText = `Вопрос ${currentQuestion + 1} из 10`;
+    document.getElementById('question-title').innerText = q.title;
+    document.getElementById('progress-bar').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.type = 'button';
+      btn.innerHTML = `<span class="option-icon">${opt.icon}</span> <span>${opt.text}</span>`;
+      btn.addEventListener('click', () => selectOption(opt.facs));
+      container.appendChild(btn);
+    });
+  }
+
+  function selectOption(facList) {
+    if (tg?.HapticFeedback) {
+      try { tg.HapticFeedback.impactOccurred('light'); } catch (e) {}
+    }
+    facList.forEach(fac => {
+      if (scores[fac] !== undefined) scores[fac] += 2;
+    });
+
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+      renderQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    document.getElementById('quiz-screen')?.classList.add('hidden');
+    document.getElementById('result-screen')?.classList.remove('hidden');
+    window.scrollTo(0, 0);
+
+    let bestFac = 'SE';
+    let maxScore = -1;
+    let secondScore = -1;
+
+    for (const [key, val] of Object.entries(scores)) {
+      if (val > maxScore) {
+        secondScore = maxScore;
+        maxScore = val;
+        bestFac = key;
+      } else if (val > secondScore) {
+        secondScore = val;
+      }
+    }
+
+    const fac = faculties[bestFac];
+    document.getElementById('faculty-title').innerText = fac.name;
+    document.getElementById('faculty-desc').innerText = fac.full ? `${fac.full} • ${fac.desc}` : fac.desc;
+
+    const totalScore = Object.values(scores).reduce((sum, val) => sum + val, 0);
+    const share = totalScore > 0 ? maxScore / totalScore : 0;
+    const gap = Math.max(0, maxScore - (secondScore < 0 ? 0 : secondScore));
+    const percent = Math.min(96, Math.max(72, Math.round(68 + share * 20 + gap * 0.9)));
+
+    document.getElementById('match-score').innerText = `${percent}%`;
+    document.getElementById('map-link').href = fac.map;
+    document.getElementById('secret-word-text').innerText = fac.secret;
+
+    sendVoteToSheet(fac.name, percent, fac.secret);
+    setTimeout(loadStats, 900);
+  }
+
+  function sendVoteToSheet(specialtyName, matchPercent, secretWord) {
+    if (!WEB_APP_URL) return;
+    const payload = {
+      faculty: specialtyName,
+      match_percent: matchPercent,
+      secret_word: secretWord,
+      applicant: applicantData || {}
+    };
+    const body = JSON.stringify(payload);
+
+    fetch(WEB_APP_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body
+    }).then(() => {
+      console.log('POST sent to Apps Script');
+    }).catch(err => {
+      console.error('Stat send error:', err);
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(WEB_APP_URL, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+      }
+    });
+  }
+
+  function loadStats() {
+    const container = document.getElementById('stats-content');
+    if (!container) return;
+    container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Загрузка рейтинга...</p>';
+
+    fetch(`${WEB_APP_URL}?t=${Date.now()}`)
+      .then(res => res.json())
+      .then(data => {
+        if (!Array.isArray(data) || data.length === 0) {
+          container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Будь первым, кто прошел опрос!</p>';
+          return;
+        }
+
+        const totalVotes = data.reduce((sum, item) => sum + (Number(item.count) || 0), 0);
+        let html = '';
+
+        data.forEach(item => {
+          const count = Number(item.count) || 0;
+          const percentage = totalVotes > 0 ? Math.round((count / totalVotes) * 100) : 0;
+          html += `
+            <div class="stat-item">
+              <div class="stat-header">
+                <span class="stat-name">${item.faculty}</span>
+                <span class="stat-count">${percentage}% <span style="color: var(--hint-color); font-weight: 400; font-size: 11px;">(${count} чел.)</span></span>
+              </div>
+              <div class="stat-bar-bg">
+                <div class="stat-bar-fill" style="width: ${percentage}%;"></div>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      })
+      .catch(err => {
+        console.error('Stats load error:', err);
+        container.innerHTML = '<p style="text-align: center; color: var(--hint-color); font-size: 12px; padding: 10px;">Рейтинг станет доступен после первых прохождений.</p>';
+      });
+  }
+
+  function restartQuiz() {
+    initScores();
+    currentQuestion = 0;
+    applicantData = null;
+    document.getElementById('applicant-form')?.reset();
+    const errorEl = document.getElementById('form-error');
+    if (errorEl) errorEl.innerText = '';
+    showFormStep(1);
+    document.getElementById('result-screen')?.classList.add('hidden');
+    document.getElementById('quiz-screen')?.classList.add('hidden');
+    document.getElementById('start-screen')?.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('next-step-btn')?.addEventListener('click', () => {
+    if (validateStep1()) showFormStep(2);
+  });
+  document.getElementById('prev-step-btn')?.addEventListener('click', () => showFormStep(1));
+  document.getElementById('start-btn')?.addEventListener('click', startQuiz);
+  document.getElementById('restart-btn')?.addEventListener('click', restartQuiz);
+
+  initScores();
+});
+</script>
